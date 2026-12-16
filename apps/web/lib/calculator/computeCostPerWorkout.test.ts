@@ -14,25 +14,23 @@ describe("annuityFactor", () => {
 });
 
 describe("computeCostPerWorkout", () => {
-  it("matches hand-computed values at the default inputs (Stationary bike - basic + California)", () => {
+  it("matches hand-computed values at the default inputs (Stationary bike - elexercise + California)", () => {
     const result = computeCostPerWorkout(DEFAULT_CALCULATOR_INPUTS);
     expect(result.annuityFactor).toBeCloseTo(5.389289402, 6);
-    expect(result.costPerWorkoutExercise).toBeCloseTo(1.427332459, 6);
-    // Stationary bike - basic isn't elexercise-branded gear, so its powerGenWh default is 0 — every
-    // electricity/carbon-derived figure below is correspondingly zero, not negative. toBeCloseTo (rather
-    // than toBe) since `0 * -something` can produce a floating-point -0, which Object.is treats as
-    // distinct from +0.
-    expect(result.costPerWorkoutElectricity).toBeCloseTo(0, 6);
-    expect(result.costPerWorkoutCarbon).toBeCloseTo(0, 6);
-    expect(result.totalCostPerWorkout).toBeCloseTo(1.427332459, 6);
-    expect(result.valueRatioElectricityToExercise).toBeCloseTo(0, 6);
-    expect(result.valueRatioCarbonToExercise).toBeCloseTo(0, 6);
+    expect(result.costPerWorkoutExercise).toBeCloseTo(1.665221202, 6);
+    // Stationary bike - elexercise generates 150 Wh per workout, so electricity/carbon are credits
+    // (negative cost-per-workout) and lifetime values are negative too.
+    expect(result.costPerWorkoutElectricity).toBeCloseTo(-0.0405, 6);
+    expect(result.costPerWorkoutCarbon).toBeCloseTo(-0.008775, 6);
+    expect(result.totalCostPerWorkout).toBeCloseTo(1.615946202, 6);
+    expect(result.valueRatioElectricityToExercise).toBeCloseTo(0.024321093, 6);
+    expect(result.valueRatioCarbonToExercise).toBeCloseTo(0.00526957, 6);
     expect(result.yearlyWorkouts).toBe(156);
-    expect(result.electricityGeneratedLifetimeKwh).toBeCloseTo(0, 6);
-    expect(result.carbonOffsetPerWorkoutGrams).toBeCloseTo(0, 6);
-    expect(result.carbonOffsetLifetimeKg).toBeCloseTo(0, 6);
-    expect(result.lifetimeElectricityValueUsd).toBeCloseTo(0, 6);
-    expect(result.lifetimeCarbonValueUsd).toBeCloseTo(0, 6);
+    expect(result.electricityGeneratedLifetimeKwh).toBeCloseTo(163.8, 6);
+    expect(result.carbonOffsetPerWorkoutGrams).toBeCloseTo(29.25, 6);
+    expect(result.carbonOffsetLifetimeKg).toBeCloseTo(31.941, 6);
+    expect(result.lifetimeElectricityValueUsd).toBeCloseTo(-44.226, 6);
+    expect(result.lifetimeCarbonValueUsd).toBeCloseTo(-9.5823, 6);
   });
 
   it("reproduces the spreadsheet's 'Rack + barbell + plates' row (capital=1800, sub=0, lifespan=15) across every usage rate", () => {
@@ -82,8 +80,8 @@ describe("computeCostPerWorkout", () => {
   });
 
   it("keeps electricity and carbon cost-per-workout negative (they represent savings/credits)", () => {
-    // Defaults to 0 power generation now (see the elexercise-branding comment above) — use an
-    // elexercise-branded preset's power generation to exercise the actual credit calculation.
+    // The default preset (Stationary bike - elexercise) already generates power; it's set explicitly
+    // here so this stays a test of the credit calculation if the default ever changes.
     const result = computeCostPerWorkout({ ...DEFAULT_CALCULATOR_INPUTS, powerGenWh: 150 });
     expect(result.costPerWorkoutElectricity).toBeLessThan(0);
     expect(result.costPerWorkoutCarbon).toBeLessThan(0);
