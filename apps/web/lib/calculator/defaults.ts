@@ -1,20 +1,20 @@
 import type { CalculatorInputs } from "./types";
 
-// Defaults are Stationary bike - basic + California, matching EQUIPMENT_PRESETS.stationaryBikeBasic /
+// Defaults are Stationary bike - elexercise + California, matching EQUIPMENT_PRESETS.stationaryBikeElexercise /
 // LOCATION_PRESETS.california (equipmentPresets.ts / locationPresets.ts) — kept as literals here (this
 // file's existing convention) rather than calling applyEquipmentType/applyLocation, but the two numeric
 // groups below must stay in sync with those presets if either one ever changes.
 export const DEFAULT_CALCULATOR_INPUTS: CalculatorInputs = {
-  equipmentType: "stationaryBikeBasic",
+  equipmentType: "stationaryBikeElexercise",
   location: "california",
   customizeEconomics: false,
   customizeEnergy: false,
   usageRate: "regular",
   annualWorkouts: 156, // = YEARLY_WORKOUTS.regular — must stay in sync with usageRate default above
-  capitalCost: 1200, // = EQUIPMENT_PRESETS.stationaryBikeBasic.capitalCost
-  subscriptionFeeMonthly: 0, // = EQUIPMENT_PRESETS.stationaryBikeBasic.subscriptionFeeMonthly
-  lifespanYears: 7, // = EQUIPMENT_PRESETS.stationaryBikeBasic.lifespanYears
-  powerGenWh: 0, // = EQUIPMENT_PRESETS.stationaryBikeBasic.powerGenWh — it isn't elexercise-branded gear
+  capitalCost: 1400, // = EQUIPMENT_PRESETS.stationaryBikeElexercise.capitalCost
+  subscriptionFeeMonthly: 0, // = EQUIPMENT_PRESETS.stationaryBikeElexercise.subscriptionFeeMonthly
+  lifespanYears: 7, // = EQUIPMENT_PRESETS.stationaryBikeElexercise.lifespanYears
+  powerGenWh: 150, // = EQUIPMENT_PRESETS.stationaryBikeElexercise.powerGenWh
   electricityPricePerKwh: 0.27, // = LOCATION_PRESETS.california.electricityPricePerKwh
   discountFactor: 0.07,
   carbonPricePerTon: 300,
